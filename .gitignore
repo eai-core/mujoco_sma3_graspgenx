@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+.vscode/
+dist/
+outputs/
+checkpoints/**/*.pth
+checkpoints/**/*.part
+checkpoints/**/*.safetensors
+checkpoints/sam3-mirror/
+dependence/
+outputs/
+.DS_Store
+MUJOCO_LOG.TXT

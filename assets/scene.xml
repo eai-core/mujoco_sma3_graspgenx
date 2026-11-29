@@ -1,0 +1,71 @@
+<mujoco model="panda_blue_cube_pick_place">
+  <include file="panda_scene.xml"/>
+
+  <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.81"
+          cone="elliptic" iterations="80" tolerance="1e-9"/>
+  <statistic center="0.35 0 0.25" extent="1.1"/>
+  <visual>
+    <global offwidth="640" offheight="480" azimuth="135" elevation="-30"/>
+    <headlight diffuse="0.5 0.5 0.5" ambient="0.3 0.3 0.3" specular="0.2 0.2 0.2"/>
+    <rgba haze="0.15 0.18 0.22 1"/>
+    <quality shadowsize="2048"/>
+    <map znear="0.01" zfar="5"/>
+  </visual>
+
+  <default>
+    <geom friction="1.0 0.01 0.001" solref="0.008 1" solimp="0.95 0.99 0.001"/>
+    <default class="basket_geom">
+      <geom type="box" material="basket_orange" condim="4"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.15 0.18 0.22"
+             rgb2="0.35 0.4 0.45" width="512" height="3072"/>
+    <material name="table_gray" rgba="0.58 0.60 0.62 1" specular="0.05"/>
+    <material name="metal_dark" rgba="0.18 0.20 0.22 1"/>
+    <material name="cube_blue" rgba="0.025 0.12 0.9 1" specular="0.05"/>
+    <material name="basket_orange" rgba="0.95 0.34 0.035 1" specular="0.05"/>
+  </asset>
+
+  <worldbody>
+    <light name="work_light" pos="0.4 -0.3 1.8" dir="0 0 -1" diffuse="0.7 0.7 0.7"/>
+    <!-- Fixed eye-to-hand camera: local -Z looks down, local +Y maps to world +Y.
+         Optical RGB-D coordinates: +X right, +Y down, +Z forward. -->
+    <camera name="eye_to_hand" pos="0.40 0 1.35" quat="1 0 0 0" fovy="50"/>
+    <camera name="overview" pos="1.25 -1.25 1.05"
+            xyaxes="0.707107 0.707107 0 -0.31 0.31 0.898" fovy="48"/>
+
+    <!-- The work surface and robot base define world/robot-base Z = 0. -->
+    <geom name="floor" type="plane" pos="0 0 -0.75" size="3 3 0.1" rgba="0.22 0.25 0.28 1"/>
+    <body name="table">
+      <geom name="table_top" type="box" pos="0.35 0 -0.035" size="0.65 0.55 0.035" material="table_gray"/>
+      <geom name="table_leg_1" type="box" pos="-0.20 -0.45 -0.40" size="0.035 0.035 0.35" material="metal_dark"/>
+      <geom name="table_leg_2" type="box" pos="-0.20 0.45 -0.40" size="0.035 0.035 0.35" material="metal_dark"/>
+      <geom name="table_leg_3" type="box" pos="0.90 -0.45 -0.40" size="0.035 0.035 0.35" material="metal_dark"/>
+      <geom name="table_leg_4" type="box" pos="0.90 0.45 -0.40" size="0.035 0.035 0.35" material="metal_dark"/>
+    </body>
+
+    <body name="blue_cube" pos="0.45 -0.18 0.0205">
+      <freejoint name="cube_joint"/>
+      <geom name="blue_cube_geom" type="box" size="0.02 0.02 0.02" mass="0.055"
+            material="cube_blue" friction="1.2 0.01 0.001" condim="4"/>
+    </body>
+
+    <!-- Real open container: inner opening 0.17 m square, bottom top Z=0.015,
+         rim top Z=0.10. Five solid boxes; the cube remains a free rigid body. -->
+    <body name="basket" pos="0.45 0.20 0" childclass="basket_geom">
+      <geom name="basket_floor" pos="0 0 0.0075" size="0.10 0.10 0.0075"/>
+      <geom name="basket_wall_x_pos" pos="0.0925 0 0.0575" size="0.0075 0.10 0.0425"/>
+      <geom name="basket_wall_x_neg" pos="-0.0925 0 0.0575" size="0.0075 0.10 0.0425"/>
+      <geom name="basket_wall_y_pos" pos="0 0.0925 0.0575" size="0.085 0.0075 0.0425"/>
+      <geom name="basket_wall_y_neg" pos="0 -0.0925 0.0575" size="0.085 0.0075 0.0425"/>
+    </body>
+  </worldbody>
+
+  <keyframe>
+    <key name="home"
+         qpos="-1 0 0 -1.57079 0 1.57079 -0.7853 0.04 0.04 0.45 -0.18 0.0205 1 0 0 0"
+         ctrl="-1 0 0 -1.57079 0 1.57079 -0.7853 255"/>
+  </keyframe>
+</mujoco>

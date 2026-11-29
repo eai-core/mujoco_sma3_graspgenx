@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "panda-pick-place"
+version = "0.1.0"
+description = "MuJoCo Panda SAM 3 + GraspGenX 6-DoF pick and place for irregular objects"
+requires-python = ">=3.12"
+dependencies = ["mujoco>=3.2,<4", "numpy>=1.26,<2", "opencv-python-headless>=4.8,<4.12"]
+
+[project.scripts]
+panda-pick-place = "panda_pick_place.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

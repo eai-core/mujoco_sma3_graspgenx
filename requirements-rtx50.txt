@@ -1,0 +1,33 @@
+# Python 3.12.13 verification environment: project dependencies only.
+mujoco==3.12.0
+numpy==1.26.4
+opencv-python-headless==4.11.0.86
+glfw==2.11.0
+PyOpenGL==3.1.10
+pillow==12.3.0
+pytest==8.4.2
+
+# CUDA 12.8 PyTorch versions actually used by the Python 3.12 verification environment.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.10.0+cu128
+torchvision==0.25.0+cu128
+sympy==1.14.0
+mpmath==1.3.0
+safetensors==0.7.0
+setuptools==80.10.2
+einops==0.8.2
+pycocotools==2.0.11
+psutil==7.2.2
+scipy==1.17.1
+timm==1.0.17
+ftfy==6.1.1
+iopath==0.1.10
+typing_extensions==4.15.0
+huggingface-hub==1.8.0
+regex==2026.2.28
+tqdm==4.67.3
+portalocker==4.4.1
+# SAM 3 is installed from a local source checkout by scripts/setup_env.sh.
+# GitHub is reachable but its TLS chain is not verifiable on this machine, so
+# the pinned GitHub zip URL is not used. Manual equivalent:
+#   python -m pip install -e /home/hzh/sam3

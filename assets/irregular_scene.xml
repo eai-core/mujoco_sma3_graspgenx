@@ -1,0 +1,173 @@
+<mujoco model="panda_irregular_grasp_scene">
+  <include file="panda_scene.xml"/>
+
+  <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.81"
+          cone="elliptic" iterations="80" tolerance="1e-9"/>
+  <statistic center="0.42 0 0.22" extent="1.25"/>
+  <visual>
+    <global offwidth="800" offheight="600" azimuth="135" elevation="-30"/>
+    <headlight diffuse="0.55 0.55 0.55" ambient="0.32 0.32 0.32"
+               specular="0.2 0.2 0.2"/>
+    <rgba haze="0.15 0.18 0.22 1"/>
+    <quality shadowsize="2048"/>
+    <map znear="0.01" zfar="5"/>
+  </visual>
+
+  <default>
+    <geom friction="1.25 0.012 0.001" solref="0.008 1" solimp="0.95 0.99 0.001"
+          condim="4"/>
+    <default class="basket_geom">
+      <geom type="box" material="basket_orange"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.12 0.16 0.22"
+             rgb2="0.34 0.40 0.47" width="512" height="3072"/>
+    <material name="table_gray" rgba="0.58 0.60 0.62 1" specular="0.05"/>
+    <material name="metal_dark" rgba="0.18 0.20 0.22 1"/>
+    <material name="basket_orange" rgba="0.95 0.34 0.035 1" specular="0.05"/>
+    <material name="rock_green" rgba="0.10 0.55 0.24 1" specular="0.08"/>
+    <material name="gear_purple" rgba="0.48 0.18 0.78 1" specular="0.12"/>
+    <material name="pear_red" rgba="0.88 0.08 0.10 1" specular="0.12"/>
+    <material name="hammer_blue" rgba="0.05 0.25 0.86 1" specular="0.16"/>
+    <material name="bottle_yellow" rgba="0.96 0.72 0.04 1" specular="0.16"/>
+  </asset>
+
+  <worldbody>
+    <light name="work_light" pos="0.4 -0.3 1.8" dir="0 0 -1"
+           diffuse="0.75 0.75 0.75"/>
+    <camera name="eye_to_hand" pos="0.40 0 1.35" quat="1 0 0 0" fovy="50"/>
+    <camera name="overview" pos="1.35 -1.30 1.18"
+            xyaxes="0.707107 0.707107 0 -0.31 0.31 0.898" fovy="48"/>
+
+    <geom name="floor" type="plane" pos="0 0 -0.75" size="3 3 0.1"
+          rgba="0.22 0.25 0.28 1"/>
+    <body name="table">
+      <geom name="table_top" type="box" pos="0.35 0 -0.035"
+            size="0.65 0.55 0.035" material="table_gray"/>
+      <geom name="table_leg_1" type="box" pos="-0.20 -0.45 -0.40"
+            size="0.035 0.035 0.35" material="metal_dark"/>
+      <geom name="table_leg_2" type="box" pos="-0.20 0.45 -0.40"
+            size="0.035 0.035 0.35" material="metal_dark"/>
+      <geom name="table_leg_3" type="box" pos="0.90 -0.45 -0.40"
+            size="0.035 0.035 0.35" material="metal_dark"/>
+      <geom name="table_leg_4" type="box" pos="0.90 0.45 -0.40"
+            size="0.035 0.035 0.35" material="metal_dark"/>
+    </body>
+
+    <!-- 1. Flat irregular pebble: asymmetric overlapping lobes avoid a puck silhouette. -->
+    <body name="rock" pos="0.31 -0.18 0">
+      <freejoint name="rock_joint"/>
+      <geom name="rock_base" type="ellipsoid" pos="0 0 0.016"
+            size="0.032 0.026 0.016" mass="0.012" material="rock_green"/>
+      <geom name="rock_grip_core" type="cylinder" pos="0 0 0.027"
+            size="0.021 0.025" mass="0.032" material="rock_green"/>
+      <geom name="rock_core" type="ellipsoid" pos="-0.004 0.003 0.036"
+            size="0.020 0.022 0.022" quat="0.9848078 0 0 0.1736482"
+            mass="0.012" material="rock_green"/>
+      <geom name="rock_cap" type="ellipsoid" pos="0.006 -0.005 0.054"
+            size="0.023 0.019 0.014" quat="0.9914449 0.1305262 0 0"
+            mass="0.012" material="rock_green"/>
+      <geom name="rock_lobe_1" type="sphere" pos="0.022 -0.010 0.035"
+            size="0.009" mass="0.003" material="rock_green"/>
+      <geom name="rock_lobe_2" type="sphere" pos="-0.024 0.007 0.034"
+            size="0.008" mass="0.002" material="rock_green"/>
+      <geom name="rock_lobe_3" type="sphere" pos="0.002 -0.021 0.047"
+            size="0.007" mass="0.002" material="rock_green"/>
+      <geom name="rock_lobe_4" type="sphere" pos="-0.010 0.016 0.050"
+            size="0.006" mass="0.001" material="rock_green"/>
+    </body>
+
+    <!-- 2. Gear: cylinder with eight radial teeth. -->
+    <body name="gear" pos="0.30 0.08 0">
+      <freejoint name="gear_joint"/>
+      <geom name="gear_disc" type="cylinder" pos="0 0 0.022"
+            size="0.025 0.022" mass="0.045" material="gear_purple"/>
+      <geom name="gear_hub" type="cylinder" pos="0 0 0.047" size="0.011 0.004"
+            mass="0.008" material="gear_purple"/>
+      <geom name="gear_tooth_0" type="box" pos="0.030 0 0.022"
+            size="0.008 0.007 0.020" mass="0.002" material="gear_purple"/>
+      <geom name="gear_tooth_1" type="box" pos="0.0212 0.0212 0.022"
+            size="0.008 0.007 0.020" quat="0.9238795 0 0 0.3826834"
+            mass="0.002" material="gear_purple"/>
+      <geom name="gear_tooth_2" type="box" pos="0 0.030 0.022"
+            size="0.008 0.007 0.020" quat="0.7071068 0 0 0.7071068"
+            mass="0.002" material="gear_purple"/>
+      <geom name="gear_tooth_3" type="box" pos="-0.0212 0.0212 0.022"
+            size="0.008 0.007 0.020" quat="0.3826834 0 0 0.9238795"
+            mass="0.002" material="gear_purple"/>
+      <geom name="gear_tooth_4" type="box" pos="-0.030 0 0.022"
+            size="0.008 0.007 0.020" mass="0.002" material="gear_purple"/>
+      <geom name="gear_tooth_5" type="box" pos="-0.0212 -0.0212 0.022"
+            size="0.008 0.007 0.020" quat="0.9238795 0 0 -0.3826834"
+            mass="0.002" material="gear_purple"/>
+      <geom name="gear_tooth_6" type="box" pos="0 -0.030 0.022"
+            size="0.008 0.007 0.020" quat="0.7071068 0 0 -0.7071068"
+            mass="0.002" material="gear_purple"/>
+      <geom name="gear_tooth_7" type="box" pos="0.0212 -0.0212 0.022"
+            size="0.008 0.007 0.020" quat="0.3826834 0 0 -0.9238795"
+            mass="0.002" material="gear_purple"/>
+    </body>
+
+    <!-- 3. Pear-shaped toy: large bulb, tapered shoulder and narrow neck. -->
+    <body name="pear" pos="0.46 -0.29 0">
+      <freejoint name="pear_joint"/>
+      <geom name="pear_base" type="cylinder" pos="0 0 0.005"
+            size="0.024 0.005" mass="0.010" material="pear_red"/>
+      <geom name="pear_bulb" type="ellipsoid" pos="0 0 0.040"
+            size="0.029 0.029 0.040" mass="0.045" material="pear_red"/>
+      <geom name="pear_shoulder" type="sphere" pos="0 0 0.072"
+            size="0.021" mass="0.012" material="pear_red"/>
+      <geom name="pear_neck" type="capsule" pos="0 0 0.102"
+            size="0.014 0.018" mass="0.010" material="pear_red"/>
+    </body>
+
+    <!-- 4. L-shaped handle: strongly off-centre mass distribution. -->
+    <body name="hammer" pos="0.53 -0.04 0">
+      <freejoint name="hammer_joint"/>
+      <geom name="hammer_handle" type="box" pos="0.050 0 0.035"
+            size="0.072 0.013 0.035" mass="0.050" material="hammer_blue"/>
+      <geom name="hammer_head" type="box" pos="-0.026 0 0.034"
+            size="0.020 0.043 0.023" mass="0.010" material="hammer_blue"/>
+    </body>
+
+    <!-- 5. Bottle: broad cylindrical base, shoulder and narrow cap. -->
+    <body name="bottle" pos="0.49 0.16 0">
+      <freejoint name="bottle_joint"/>
+      <geom name="bottle_body" type="cylinder" pos="0 0 0.046"
+            size="0.025 0.041" mass="0.055" material="bottle_yellow"/>
+      <geom name="bottle_shoulder" type="ellipsoid" pos="0 0 0.090"
+            size="0.025 0.025 0.018" mass="0.012" material="bottle_yellow"/>
+      <geom name="bottle_collar" type="cylinder" pos="0 0 0.098"
+            size="0.019 0.012" mass="0.008" material="bottle_yellow"/>
+      <geom name="bottle_neck" type="cylinder" pos="0 0 0.119"
+            size="0.013 0.018" mass="0.009" material="bottle_yellow"/>
+      <geom name="bottle_cap" type="sphere" pos="0 0 0.139"
+            size="0.014" mass="0.006" material="bottle_yellow"/>
+    </body>
+
+    <body name="basket" pos="0.67 0.31 0" childclass="basket_geom">
+      <geom name="basket_floor" pos="0 0 0.0075" size="0.11 0.11 0.0075"/>
+      <geom name="basket_wall_x_pos" pos="0.1025 0 0.0575"
+            size="0.0075 0.11 0.0425"/>
+      <geom name="basket_wall_x_neg" pos="-0.1025 0 0.0575"
+            size="0.0075 0.11 0.0425"/>
+      <geom name="basket_wall_y_pos" pos="0 0.1025 0.0575"
+            size="0.095 0.0075 0.0425"/>
+      <geom name="basket_wall_y_neg" pos="0 -0.1025 0.0575"
+            size="0.095 0.0075 0.0425"/>
+    </body>
+  </worldbody>
+
+  <keyframe>
+    <key name="home"
+         qpos="-1 0 0 -1.57079 0 1.57079 -0.7853 0.04 0.04
+               0.31 -0.18 0   1 0 0 0
+               0.30  0.08 0   1 0 0 0
+               0.46 -0.29 0   1 0 0 0
+               0.53 -0.04 0   1 0 0 0
+               0.49  0.16 0   1 0 0 0"
+         ctrl="-1 0 0 -1.57079 0 1.57079 -0.7853 255"/>
+  </keyframe>
+</mujoco>

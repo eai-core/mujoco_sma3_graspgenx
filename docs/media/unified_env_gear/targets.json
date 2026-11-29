@@ -1,0 +1,85 @@
+{
+  "frame": "link0",
+  "unit": "metre",
+  "backend": "sam",
+  "model": "sam3",
+  "prompts": {
+    "cube": "purple gear",
+    "basket": "orange basket"
+  },
+  "checkpoint": "/home/hzh/zts_mujoco_sam3/checkpoints/sam3-mirror/sam3.safetensors",
+  "model_inputs": [
+    "rgb_image",
+    "text"
+  ],
+  "object": "gear",
+  "Coor1_cloud_centre": [
+    0.3012311427910516,
+    0.07950296232735368,
+    0.04399273395538339
+  ],
+  "Coor2_basket_floor": [
+    0.6695840891613138,
+    0.30965739971232004,
+    0.015000200271606534
+  ],
+  "diagnostics": {
+    "target_point_count": 554,
+    "target_cloud_center_m": [
+      0.3012311427910516,
+      0.07950296232735368,
+      0.04399273395538339
+    ],
+    "target_cloud_lower_m": [
+      0.26403569109334607,
+      0.044474330971548764,
+      0.014068102836608976
+    ],
+    "target_cloud_upper_m": [
+      0.33773590826668565,
+      0.11563324192540285,
+      0.05099329948425302
+    ],
+    "target_cloud_extent_m": [
+      0.07370021717333958,
+      0.07115891095385408,
+      0.03692519664764404
+    ],
+    "uses_object_top_plane_assumption": false,
+    "basket_center_uv": [
+      423.43258994944983,
+      120.11797100401026
+    ],
+    "basket_floor_depth_m": 1.3349997997283936,
+    "basket_rim_height_m": 0.10000011920928964,
+    "basket_rim_plane_pixels": 2102,
+    "basket_floor_depth_spread_m": 0.0,
+    "basket_floor_patch_radius_pixels": 9
+  },
+  "segmentation": {
+    "cube": {
+      "backend": "sam3",
+      "score": 0.94140625,
+      "bbox_xyxy": [
+        266,
+        193,
+        295,
+        223
+      ],
+      "prompt_text": "purple gear",
+      "mask_pixels": 594
+    },
+    "basket": {
+      "backend": "sam3",
+      "score": 0.5625,
+      "bbox_xyxy": [
+        382,
+        67,
+        476,
+        162
+      ],
+      "prompt_text": "orange basket",
+      "mask_pixels": 8972
+    }
+  }
+}

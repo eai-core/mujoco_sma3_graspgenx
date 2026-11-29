@@ -1,0 +1,190 @@
+{
+  "success": true,
+  "object_center_world": [
+    0.7108596373931968,
+    0.27000783681500884,
+    0.07076207048022239
+  ],
+  "object_bounds_low_world": [
+    0.6780715981358236,
+    0.2149960329635856,
+    0.014985252632863835
+  ],
+  "object_bounds_high_world": [
+    0.7650037650852597,
+    0.3016471831841772,
+    0.09670277063785304
+  ],
+  "inside_basket_xy": true,
+  "object_bottom_z": 0.014985252632863835,
+  "basket_floor_z": 0.015,
+  "resting_on_floor": true,
+  "object_speed_m_s": 5.577770897577477e-05,
+  "simulation_time_s": 31.149999999993614,
+  "backend": "sam",
+  "device": "cuda:0",
+  "object": "gear",
+  "grasp_backend": "graspgenx",
+  "model": "sam3",
+  "prompts": {
+    "cube": "purple gear",
+    "basket": "orange basket"
+  },
+  "checkpoint": "/home/hzh/zts_mujoco_sam3/checkpoints/sam3-mirror/sam3.safetensors",
+  "model_inputs": [
+    "rgb_image",
+    "text"
+  ],
+  "perception": {
+    "coor1_cloud_centre_error_m": 0.044019761174580944,
+    "coor2_error_m": 0.0005388476806703015
+  },
+  "control": {
+    "grasp_provider": "obb",
+    "grasp_score": 0.7387349605560303,
+    "selected_grasp": {
+      "score": 0.7387349605560303,
+      "source": "obb",
+      "pose_base": [
+        [
+          -0.80901700258255,
+          0.5877852439880371,
+          0.0,
+          0.3003881871700287
+        ],
+        [
+          0.5877852439880371,
+          0.80901700258255,
+          0.0,
+          0.08043249696493149
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.13439318537712097
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "tcp_position_base": [
+        0.3003881871700287,
+        0.08043249696493149,
+        0.030993185377120966
+      ],
+      "tcp_rotation_base": [
+        [
+          0.5877852439880371,
+          0.80901700258255,
+          0.0
+        ],
+        [
+          0.80901700258255,
+          -0.5877852439880371,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "approach_base": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "closing_base": [
+        -0.80901700258255,
+        0.5877852439880371,
+        0.0
+      ]
+    },
+    "grasp_contacts": [
+      "left_finger",
+      "right_finger"
+    ],
+    "slip_stage": "lower_into_basket",
+    "grasp_stable_until_release": false,
+    "release_tcp_base": [
+      0.6702868903832349,
+      0.31008277563513376,
+      0.07500020027160653
+    ],
+    "object_cloud_offset_base": [
+      -0.0007028012219210122,
+      -0.0004253759228137338,
+      0.005193750524520965
+    ],
+    "failed_attempts": [],
+    "motions": [
+      {
+        "stage": "grasp_0_approach",
+        "target": [
+          0.3003881871700287,
+          0.08043249696493149,
+          0.13099318537712096
+        ],
+        "position_error_m": 0.00025604360585337833
+      },
+      {
+        "stage": "grasp_0_descend",
+        "target": [
+          0.3003881871700287,
+          0.08043249696493149,
+          0.030993185377120966
+        ],
+        "position_error_m": 0.00012945125444242312
+      },
+      {
+        "stage": "grasp_0_lift",
+        "target": [
+          0.3003881871700287,
+          0.08043249696493149,
+          0.25099318537712095
+        ],
+        "position_error_m": 9.214728541811727e-05
+      },
+      {
+        "stage": "grasp_0_in_air_check",
+        "target": [
+          0.3683537227475785,
+          0.12263067196879646,
+          0.05099318537712097
+        ],
+        "position_error_m": 0.0001677969632119183
+      },
+      {
+        "stage": "transfer",
+        "target": [
+          0.6702868903832349,
+          0.31008277563513376,
+          0.3
+        ],
+        "position_error_m": 0.00018022370947069234
+      },
+      {
+        "stage": "lower_into_basket",
+        "target": [
+          0.6702868903832349,
+          0.31008277563513376,
+          0.07500020027160653
+        ],
+        "position_error_m": 0.00038599743352384845
+      },
+      {
+        "stage": "retreat",
+        "target": [
+          0.6702868903832349,
+          0.31008277563513376,
+          0.3
+        ],
+        "position_error_m": 0.00011405727421269236
+      }
+    ]
+  }
+}
